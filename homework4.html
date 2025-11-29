@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    Program name: patient-form.html
+    Author: Rakshith Vuppala
+    Date created: September 14 2025
+    Date last edited: November 29 2025
+    Version: 7.0
+    Description: Patient registration form for Mark Health care medical facility
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Health care - Patient Registration</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+    <!-- Header Section with Company Banner -->
+    <!-- Header Section with iFrame -->
+    <div id="welcome-message" style="text-align: center; font-size: 1.2em; font-weight: bold; color: #dc3545; margin-top: 10px;"></div>
+    <iframe src="Header.html" width="100%" height="150" style="border:none; overflow:hidden;"></iframe>
+
+    <!-- Main Content Section -->
+    <div id="main-content">
+        <h2>New Patient Registration Form</h2>
+        <p>Please fill out all required fields marked with an asterisk (*)</p>
+        
+        <form action="thankyou.html" id="registrationForm">
+            <!-- Personal Information Section -->
+            <fieldset>
+                <legend>Personal Information</legend>
+                <table>
+                    <!-- Name Row -->
+                    <tr>
+                        <td><label for="firstName">First Name *</label></td>
+                        <td><input type="text" id="firstName" name="firstName" minlength="1" maxlength="30" required
+                            pattern="[A-Za-z'\-]{1,30}" title="Enter your first name (1-30 characters, letters, apostrophes, and dashes only)"></td>
+                        <td><label for="middleInitial">MI</label></td>
+                        <td><input type="text" id="middleInitial" name="middleInitial" maxlength="1" size="2"
+                            pattern="[A-Za-z]?" title="Enter middle initial (single letter, optional)"></td>
+                        <td><label for="lastName">Last Name *</label></td>
+                        <td><input type="text" id="lastName" name="lastName" minlength="1" maxlength="30" required
+                            pattern="[A-Za-z'\-\s0-9]{1,30}" title="Enter your last name (1-30 characters, letters, apostrophes, dashes, spaces, and numbers allowed for suffixes like Jr, Sr, 3rd, etc.)">
+                            <br>
+                            <input type="checkbox" id="rememberMe" name="rememberMe" checked>
+                            <label for="rememberMe" style="font-size: 0.9em; color: #666;">Remember Me</label>
+                        </td>
+                    </tr>
+                    
+                    <!-- Date of Birth and SSN Row -->
+                    <tr>
+                        <td><label for="dateOfBirth">Date of Birth *</label></td>
+                        <td><input type="date" id="dateOfBirth" name="dateOfBirth" required
+                            title="Enter your date of birth (MM/DD/YYYY - no future dates, not more than 120 years ago)"></td>
+                        <td colspan="2"></td>
+                        <td><label for="socialSecurity">Social Security *</label></td>
+                        <td><input type="text" id="socialSecurity" name="socialSecurity"
+                            placeholder="XXX-XX-XXXX" required
+                            title="Enter your Social Security Number (9 digits, will be masked as XXX-XX-XXXX)"
+                            oninput="formatSSN(this)"></td>
+                    </tr>
+                    
+                    <!-- Gender Row -->
+                    <tr>
+                        <td><label>Gender *</label></td>
+                        <td colspan="5">
+                            <input type="radio" id="male" name="gender" value="Male" required>
+                            <label for="male">Male</label>
+                            <input type="radio" id="female" name="gender" value="Female">
+                            <label for="female">Female</label>
+                            <input type="radio" id="other" name="gender" value="Other">
+                            <label for="other">Other</label>
+                        </td>
+                    </tr>
+                    
+                    <!-- Preferred Language Row -->
+                    <tr>
+                        <td><label>Preferred Language</label></td>
+                        <td colspan="5">
+                            <input type="radio" id="english" name="preferredLanguage" value="English" checked>
+                            <label for="english">English</label>
+                            <input type="radio" id="spanish" name="preferredLanguage" value="Spanish">
+                            <label for="spanish">Spanish</label>
+                            <input type="radio" id="otherLang" name="preferredLanguage" value="Other">
+                            <label for="otherLang">Other</label>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Contact Information Section -->
+            <fieldset>
+                <legend>Contact Information</legend>
+                <table>
+                    <!-- Address Line 1 -->
+                    <tr>
+                        <td><label for="addressLine1">Address Line 1 *</label></td>
+                        <td colspan="5"><input type="text" id="addressLine1" name="addressLine1"
+                            minlength="2" maxlength="30" size="50" required
+                            title="Enter your street address (2-30 characters required)"></td>
+                    </tr>
+
+                    <!-- Address Line 2 -->
+                    <tr>
+                        <td><label for="addressLine2">Address Line 2</label></td>
+                        <td colspan="5"><input type="text" id="addressLine2" name="addressLine2"
+                            minlength="2" maxlength="30" size="50"
+                            title="Enter apartment, suite, or unit number (optional, but if entered must be 2-30 characters)"></td>
+                    </tr>
+
+                    <!-- City, State, Zip Row -->
+                    <tr>
+                        <td><label for="city">City *</label></td>
+                        <td><input type="text" id="city" name="city" minlength="2" maxlength="30" required
+                            pattern="[A-Za-z\s]{2,30}" title="Enter your city name (2-30 characters, letters and spaces only)"></td>
+                        <td><label for="state">State *</label></td>
+                        <td>
+                            <select id="state" name="state" required title="Select your state from the dropdown list">
+                                <option value="">Select State</option>
+                            </select>
+                        </td>
+                        <td><label for="zipCode">Zip Code *</label></td>
+                        <td><input type="text" id="zipCode" name="zipCode" maxlength="5"
+                            placeholder="XXXXX" required
+                            pattern="\d{5}" title="Enter your ZIP code (5 digits required)"
+                            oninput="formatZipCode(this)"></td>
+                    </tr>
+                    
+                    <!-- Email and Phone Row -->
+                    <tr>
+                        <td><label for="emailAddress">Email Address *</label></td>
+                        <td colspan="2"><input type="text" id="emailAddress" name="emailAddress"
+                            maxlength="50" required placeholder="name@domain.com"
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            title="Enter your email address (format: name@domain.tld)"></td>
+                        <td><label for="phoneNumber">Phone Number *</label></td>
+                        <td colspan="2"><input type="tel" id="phoneNumber" name="phoneNumber"
+                            maxlength="15" placeholder="(XXX) XXX-XXXX" required
+                            pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter your phone number (Format: (XXX) XXX-XXXX)"
+                            oninput="let phoneVal = this.value.replace(/\D/g, ''); if (phoneVal.length >= 6) { phoneVal = `(${phoneVal.slice(0, 3)}) ${phoneVal.slice(3, 6)}-${phoneVal.slice(6, 10)}`; } else if (phoneVal.length >= 3) { phoneVal = `(${phoneVal.slice(0, 3)}) ${phoneVal.slice(3)}`; } this.value = phoneVal;"></td>
+                    </tr>
+
+                    <!-- Emergency Contact Row -->
+                    <tr>
+                        <td><label for="emergencyContact">Emergency Contact Name </label></td>
+                        <td colspan="2"><input type="text" id="emergencyContact" name="emergencyContact"
+                            maxlength="50" pattern="[A-Za-z\s]+" title="Enter emergency contact name (optional, letters and spaces only)"></td>
+                        <td><label for="emergencyPhone">Emergency Phone </label></td>
+                        <td colspan="2"><input type="tel" id="emergencyPhone" name="emergencyPhone"
+                            maxlength="15" placeholder="(XXX) XXX-XXXX"
+                            pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter emergency contact phone (optional, Format: (XXX) XXX-XXXX)"
+                            oninput="let phoneVal = this.value.replace(/\D/g, ''); if (phoneVal.length >= 6) { phoneVal = `(${phoneVal.slice(0, 3)}) ${phoneVal.slice(3, 6)}-${phoneVal.slice(6, 10)}`; } else if (phoneVal.length >= 3) { phoneVal = `(${phoneVal.slice(0, 3)}) ${phoneVal.slice(3)}`; } this.value = phoneVal;"></td>
+                    </tr>
+                    
+                    <!-- Preferred Contact Method Row -->
+                    <tr>
+                        <td><label>Preferred Contact Method</label></td>
+                        <td colspan="5">
+                            <input type="radio" id="contactPhone" name="preferredContactMethod" value="Phone" checked>
+                            <label for="contactPhone">Phone</label>
+                            <input type="radio" id="contactEmail" name="preferredContactMethod" value="Email">
+                            <label for="contactEmail">Email</label>
+                            <input type="radio" id="contactMail" name="preferredContactMethod" value="Mail">
+                            <label for="contactMail">Mail</label>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Medical History Section -->
+            <fieldset>
+                <legend>Medical History</legend>
+                <table>
+                    <!-- Medical Conditions Checkboxes -->
+                    <tr>
+                        <td colspan="6"><strong>Check all conditions you have had:</strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">
+                            <input type="checkbox" id="hasChickenPox" name="hasChickenPox" value="true">
+                            <label for="hasChickenPox">Chicken Pox</label>
+                            
+                            <input type="checkbox" id="hasMeasles" name="hasMeasles" value="true">
+                            <label for="hasMeasles">Measles</label>
+                            
+                            <input type="checkbox" id="hasCovid19" name="hasCovid19" value="true">
+                            <label for="hasCovid19">COVID-19</label>
+                            
+                            <input type="checkbox" id="hasSmallPox" name="hasSmallPox" value="true">
+                            <label for="hasSmallPox">Small Pox</label>
+                            
+                            <input type="checkbox" id="hasTetanus" name="hasTetanus" value="true">
+                            <label for="hasTetanus">Tetanus</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">
+                            <input type="checkbox" id="hasAllergies" name="hasAllergies" value="true">
+                            <label for="hasAllergies">Allergies</label>
+                            
+                            <input type="checkbox" id="hasDiabetes" name="hasDiabetes" value="true">
+                            <label for="hasDiabetes">Diabetes</label>
+                            
+                            <input type="checkbox" id="hasHeartDisease" name="hasHeartDisease" value="true">
+                            <label for="hasHeartDisease">Heart Disease</label>
+                        </td>
+                    </tr>
+                    
+                    <!-- Vaccination Status -->
+                    <tr>
+                        <td><label>Are you vaccinated? *</label></td>
+                        <td colspan="2">
+                            <input type="radio" id="vaccinatedYes" name="isVaccinated" value="Yes" required>
+                            <label for="vaccinatedYes">Yes</label>
+                            <input type="radio" id="vaccinatedNo" name="isVaccinated" value="No">
+                            <label for="vaccinatedNo">No</label>
+                        </td>
+                        <td><label>Do you have insurance? *</label></td>
+                        <td colspan="2">
+                            <input type="radio" id="insuranceYes" name="hasInsurance" value="Yes" required>
+                            <label for="insuranceYes">Yes</label>
+                            <input type="radio" id="insuranceNo" name="hasInsurance" value="No">
+                            <label for="insuranceNo">No</label>
+                            <input type="radio" id="insuranceNotSure" name="hasInsurance" value="Not Sure">
+                            <label for="insuranceNotSure">Not Sure</label>
+                        </td>
+                    </tr>
+                    
+                    <!-- Current Symptoms Text Area -->
+                    <tr>
+                        <td><label for="currentSymptoms">Current Symptoms</label></td>
+                        <td colspan="5">
+                            <textarea id="currentSymptoms" name="currentSymptoms" rows="3" cols="50"
+                                maxlength="500" placeholder="Please describe your current symptoms in detail..."
+                                title="Describe any current symptoms you are experiencing (optional, max 500 characters)"></textarea>
+                        </td>
+                    </tr>
+                    
+                    <!-- Health and Pain Rating Sliders -->
+                    <tr>
+                        <td><label for="healthRating">Overall Health Rating *<br>(1=Poor, 10=Excellent)</label></td>
+                        <td colspan="2">
+                            <input type="range" id="healthRating" name="healthRating" min="1" max="10" value="5" required onchange="document.getElementById('healthValue').textContent = this.value">
+                            <span id="healthValue">5</span>
+                        </td>
+                        <td><label for="painLevel">Current Pain Level<br>(0=No Pain, 10=Severe)</label></td>
+                        <td colspan="2">
+                            <input type="range" id="painLevel" name="painLevel" min="0" max="10" value="0" onchange="document.getElementById('painValue').textContent = this.value">
+                            <span id="painValue">0</span>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Insurance Information Section -->
+            <fieldset>
+                <legend>Insurance & Healthcare Provider Information</legend>
+                <table>
+                    <!-- Insurance Provider and Policy -->
+                    <tr>
+                        <td><label for="insuranceProvider">Insurance Provider</label></td>
+                        <td colspan="2"><input type="text" id="insuranceProvider" name="insuranceProvider"
+                            maxlength="30" pattern="[A-Za-z\s]+" title="Enter your insurance provider name (optional, letters and spaces only)"></td>
+                        <td><label for="policyNumber">Policy Number</label></td>
+                        <td colspan="2"><input type="text" id="policyNumber" name="policyNumber"
+                            maxlength="20" pattern="[A-Za-z0-9]+" title="Enter your insurance policy number (optional, alphanumeric characters only)"></td>
+                    </tr>
+
+                    <!-- Healthcare Providers -->
+                    <tr>
+                        <td><label for="physicianName">Primary Physician Name</label></td>
+                        <td colspan="2"><input type="text" id="physicianName" name="physicianName"
+                            maxlength="50" pattern="[A-Za-z\s]+" title="Enter your primary physician's name (optional, letters and spaces only)"></td>
+                        <td><label for="pharmacyName">Preferred Pharmacy</label></td>
+                        <td colspan="2"><input type="text" id="pharmacyName" name="pharmacyName"
+                            maxlength="50" pattern="[A-Za-z\s]+" title="Enter your preferred pharmacy name (optional, letters and spaces only)"></td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Account Information Section -->
+            <fieldset>
+                <legend>Account Setup Information</legend>
+                <table>
+                    <!-- User ID -->
+                    <tr>
+                        <td><label for="desiredUserID">Desired User ID *</label></td>
+                        <td colspan="5"><input type="text" id="desiredUserID" name="desiredUserID"
+                            minlength="5" maxlength="30" required pattern="[A-Za-z_\-][A-Za-z0-9_\-]{4,29}"
+                            title="Enter your desired User ID (5-30 characters, letters, numbers, underscore, dash only - first character cannot be a number, no spaces)"></td>
+                    </tr>
+
+                    <!-- Password Fields -->
+                    <tr>
+                        <td><label for="password">Password *</label></td>
+                        <td colspan="2"><input type="password" id="password" name="password"
+                            required minlength="8" maxlength="30"
+                            title="Enter password (8-30 characters, must contain: 1 uppercase, 1 lowercase, 1 digit, 1 special character from !@#%^&*()-_+=/><.,`~, no quotes)"></td>
+                        <td><label for="confirmPassword">Confirm Password *</label></td>
+                        <td colspan="2"><input type="password" id="confirmPassword" name="confirmPassword"
+                            required minlength="8" maxlength="30"
+                            title="Re-enter your password (must match the password above)"></td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Consent Section -->
+            <fieldset>
+                <legend>Consent & Agreements</legend>
+                <table>
+                    <tr>
+                        <td colspan="6">
+                            <input type="checkbox" id="consentMarketing" name="consentMarketing" value="true">
+                            <label for="consentMarketing">I consent to receive marketing communications from Mark Health care</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="6">
+                            <input type="checkbox" id="consentDataSharing" name="consentDataSharing" value="true">
+                            <label for="consentDataSharing">I consent to data sharing with healthcare partners for treatment purposes</label>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <!-- Validation Status -->
+            <div style="text-align: center; margin: 20px 0; padding: 15px; background-color: #f5f5f5; border-radius: 5px;">
+                <div id="errorCounter" style="font-size: 1.1em; margin-bottom: 10px;">Checking validation status...</div>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="button-container">
+                <button type="reset" class="reset-btn" onclick="const confirmReset = confirm('Are you sure you want to clear all form data and start over?'); if (!confirmReset) { event.preventDefault(); }">CLEAR AND START OVER</button>
+                <button type="button" class="validate-btn" onclick="validateAllFieldsNow()">VALIDATE</button>
+                <button type="button" class="review-btn" onclick="reviewForm()">REVIEW</button>
+                <button type="submit" class="submit-btn" style="display: none;">Submit Registration</button>
+            </div>
+        </form>
+
+        <!-- Review Display Area -->
+        <div id="reviewArea" class="review-area" style="display: none;">
+            <h2>Form Review</h2>
+            <div id="reviewContent">
+                <!-- Personal Information Section -->
+                <div class="review-section">
+                    <h3>Personal Information</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">First Name:</td>
+                            <td class="review-value" id="review-firstName"></td>
+                            <td class="review-status" id="status-firstName"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Middle Initial:</td>
+                            <td class="review-value" id="review-middleInitial"></td>
+                            <td class="review-status" id="status-middleInitial"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Last Name:</td>
+                            <td class="review-value" id="review-lastName"></td>
+                            <td class="review-status" id="status-lastName"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Date of Birth:</td>
+                            <td class="review-value" id="review-dateOfBirth"></td>
+                            <td class="review-status" id="status-dateOfBirth"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Social Security:</td>
+                            <td class="review-value" id="review-socialSecurity"></td>
+                            <td class="review-status" id="status-socialSecurity"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Gender:</td>
+                            <td class="review-value" id="review-gender"></td>
+                            <td class="review-status" id="status-gender"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Preferred Language:</td>
+                            <td class="review-value" id="review-preferredLanguage"></td>
+                            <td class="review-status" id="status-preferredLanguage"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="review-section">
+                    <h3>Contact Information</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">Address Line 1:</td>
+                            <td class="review-value" id="review-addressLine1"></td>
+                            <td class="review-status" id="status-addressLine1"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Address Line 2:</td>
+                            <td class="review-value" id="review-addressLine2"></td>
+                            <td class="review-status" id="status-addressLine2"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">City:</td>
+                            <td class="review-value" id="review-city"></td>
+                            <td class="review-status" id="status-city"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">State:</td>
+                            <td class="review-value" id="review-state"></td>
+                            <td class="review-status" id="status-state"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Zip Code:</td>
+                            <td class="review-value" id="review-zipCode"></td>
+                            <td class="review-status" id="status-zipCode"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Email Address:</td>
+                            <td class="review-value" id="review-emailAddress"></td>
+                            <td class="review-status" id="status-emailAddress"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Phone Number:</td>
+                            <td class="review-value" id="review-phoneNumber"></td>
+                            <td class="review-status" id="status-phoneNumber"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Emergency Contact Name:</td>
+                            <td class="review-value" id="review-emergencyContact"></td>
+                            <td class="review-status" id="status-emergencyContact"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Emergency Phone:</td>
+                            <td class="review-value" id="review-emergencyPhone"></td>
+                            <td class="review-status" id="status-emergencyPhone"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Preferred Contact Method:</td>
+                            <td class="review-value" id="review-preferredContactMethod"></td>
+                            <td class="review-status" id="status-preferredContactMethod"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Medical History Section -->
+                <div class="review-section">
+                    <h3>Medical History</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">Medical Conditions:</td>
+                            <td class="review-value" id="review-medicalConditions"></td>
+                            <td class="review-status" id="status-medicalConditions"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Vaccinated:</td>
+                            <td class="review-value" id="review-isVaccinated"></td>
+                            <td class="review-status" id="status-isVaccinated"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Has Insurance:</td>
+                            <td class="review-value" id="review-hasInsurance"></td>
+                            <td class="review-status" id="status-hasInsurance"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Current Symptoms:</td>
+                            <td class="review-value" id="review-currentSymptoms"></td>
+                            <td class="review-status" id="status-currentSymptoms"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Health Rating:</td>
+                            <td class="review-value" id="review-healthRating"></td>
+                            <td class="review-status" id="status-healthRating"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Pain Level:</td>
+                            <td class="review-value" id="review-painLevel"></td>
+                            <td class="review-status" id="status-painLevel"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Insurance & Healthcare Provider Information Section -->
+                <div class="review-section">
+                    <h3>Insurance & Healthcare Provider Information</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">Insurance Provider:</td>
+                            <td class="review-value" id="review-insuranceProvider"></td>
+                            <td class="review-status" id="status-insuranceProvider"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Policy Number:</td>
+                            <td class="review-value" id="review-policyNumber"></td>
+                            <td class="review-status" id="status-policyNumber"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Primary Physician Name:</td>
+                            <td class="review-value" id="review-physicianName"></td>
+                            <td class="review-status" id="status-physicianName"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Preferred Pharmacy:</td>
+                            <td class="review-value" id="review-pharmacyName"></td>
+                            <td class="review-status" id="status-pharmacyName"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Account Setup Information Section -->
+                <div class="review-section">
+                    <h3>Account Setup Information</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">User ID (will be converted to lowercase):</td>
+                            <td class="review-value" id="review-desiredUserID"></td>
+                            <td class="review-status" id="status-desiredUserID"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Password:</td>
+                            <td class="review-value" id="review-password"></td>
+                            <td class="review-status" id="status-password"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Confirm Password:</td>
+                            <td class="review-value" id="review-confirmPassword"></td>
+                            <td class="review-status" id="status-confirmPassword"></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Consent & Agreements Section -->
+                <div class="review-section">
+                    <h3>Consent & Agreements</h3>
+                    <table class="review-table">
+                        <tr>
+                            <td class="review-label">Marketing Consent:</td>
+                            <td class="review-value" id="review-consentMarketing"></td>
+                            <td class="review-status" id="status-consentMarketing"></td>
+                        </tr>
+                        <tr>
+                            <td class="review-label">Data Sharing Consent:</td>
+                            <td class="review-value" id="review-consentDataSharing"></td>
+                            <td class="review-status" id="status-consentDataSharing"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="button-container">
+                <button type="button" class="close-review-btn" onclick="closeReview()">Close Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div id="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h3>Mark Health care</h3>
+                <p>PO BOX 18881<br>
+                Sugar Land TX 77496</p>
+            </div>
+            <div class="footer-center">
+                <button onclick="window.location.href='contact.html'" class="contact-btn">CONTACT US</button>
+            </div>
+            <div class="footer-right">
+                <a href="https://facebook.com" target="_blank">Facebook</a> |
+                <a href="https://twitter.com" target="_blank">Twitter</a> |
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
